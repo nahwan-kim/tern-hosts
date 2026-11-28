@@ -1,0 +1,20 @@
+{
+	"name": "tern-hosts",
+	"version": "0.2.0",
+	"private": true,
+	"description": "Every Tern host's sessions in one pane, for Tern's phone apps that show one host at a time.",
+	"type": "module",
+	"license": "MIT",
+	"scripts": {
+		"start": "bun src/main.tsx",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit -p ."
+	},
+	"dependencies": {
+		"@stencil-hq/tern": "^0.2.0"
+	},
+	"devDependencies": {
+		"@types/bun": "1.4.2",
+		"typescript": "6.0.3"
+	}
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts the dashboard from wherever this script is linked; arguments pass through.
+set -e
+here=$(cd "$(dirname "$(realpath "$0")")/.." && pwd)
+PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.local/share/mise/shims:$PATH"
+export PATH
+if [ ! -d "$here/node_modules/@stencil-hq/tern" ]; then
+	(cd "$here" && bun install --frozen-lockfile >/dev/null)
+fi
+exec bun "$here/src/main.tsx" "$@"
